@@ -55,8 +55,8 @@ class SkillRequirementShuffleType(IntEnum):
 
 class ItemGroupNames:
     MONEY = "Money"
-    PROGRESSIVE_LEVEL_CAP = "Progression Level Cap"
-    PROGRESSIVE_FLOOR_LIMIT = "Progression Floor Limit"
+    PROGRESSIVE_LEVEL_CAP = "Level Cap"
+    PROGRESSIVE_FLOOR_LIMIT = "Floor Limit"
     CLASS = "Class"
     SKILL = "Skill"
     KEY_ITEM = "Key Item"

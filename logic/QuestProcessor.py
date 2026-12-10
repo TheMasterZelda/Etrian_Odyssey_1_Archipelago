@@ -11,8 +11,6 @@ from ..data.RegionData import *
 from .LogicData import *
 
 class QuestProcessor:
-    region_cache: set[str] | None
-
     def __can_reach_region_requirement(self, param: CanReachRegion, context: ExecutionContext) -> bool:
         return context.state.can_reach_region(param.region)
 
@@ -143,7 +141,7 @@ class QuestProcessor:
     }
 
     def __init__(self) -> None:
-        self.region_cache = None
+        pass
 
     def __requirement_met(self, requirement: QuestCompletionRequirement, context: ExecutionContext) -> bool:
         requirement_type = requirement.requirement_type
@@ -153,29 +151,14 @@ class QuestProcessor:
 
         return QuestProcessor.quest_completion_requirement_lookup[requirement_type](self, requirement, context)
 
-    def __can_reach_floor(self, floor_number: int, context: ExecutionContext) -> bool:
-        if floor_number > context.logic_data.current_floor_limit:
-            return False
-        all_floor_regions = ALL_REGIONS_BY_FLOOR[floor_number]
-        for region in all_floor_regions:
-            # TODO: This is to handle unaccessible regions from the goal. This could have a better implementation.
-            if region not in self.region_cache:
-                continue
-            if context.state.can_reach_region(region):
-                return True
-        return False
-
     def can_start_quest(self, quest_id: int, context: ExecutionContext) -> bool:
-        if self.region_cache is None:
-            self.region_cache = set(context.state.get_regions())
-
         quest_data = QUEST_DATA_BY_QUEST_ID[quest_id]
 
         # Note: Every quest has a requirement of having Mission 1 completed. However, Mission 1 is always completable
         # and this won't be changed (map cannot be shuffled).
 
         if quest_data.floor_requirement != -1:
-            if not self.__can_reach_floor(quest_data.floor_requirement, context):
+            if not context.logic_manager.can_reach_floor(quest_data.floor_requirement, context):
                 return False
 
         if quest_data.level_requirement != -1:
@@ -197,9 +180,6 @@ class QuestProcessor:
             raise Exception(f"Unknown QuestRequirement: {quest_data.quest_unlock_requirement}")
 
     def can_complete_quest(self, quest_id: int, context: ExecutionContext) -> bool:
-        if self.region_cache is None:
-            self.region_cache = set(context.state.get_regions())
-
         if not self.can_start_quest(quest_id, context):
             return False
 

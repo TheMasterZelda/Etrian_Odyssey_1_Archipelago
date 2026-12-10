@@ -437,6 +437,12 @@ class QuestSanity(Toggle):
 class QuestCompletionRewardHint(DefaultOnToggle):
     """
     When enabled, replace part of the quest description in-game with the name of the reward for clearing the quest.
+
+    The item name will have an indicator for the item classification:
+    - Progression is prefixed by "!>" and is bright blue.
+    - Useful is yellow.
+    - Trap is red.
+    - Filler is normal text color.
     """
     display_name = "Quest Completion Reward Hint"
 
@@ -444,6 +450,7 @@ class QuestCompletionRewardHint(DefaultOnToggle):
 class ShopUnlockSanity(Toggle):
     """
     Shuffles Shop Item Unlocks as Locations. Does not change the actual shop items.
+    Note: If the item dropped from Tlachtga (Hex Chain) or from Etreant (Shroud) are discarded, the associated shop unlocks will be locked out forever.
     """
     display_name = "Shop Unlock Sanity"
 
@@ -456,6 +463,38 @@ class ShuffleRadhaNote(Toggle):
     display_name = "Shuffle Radha Note"
 
 # QoL options
+class AddExtraShortcuts(DefaultOnToggle):
+    """
+    When enabled, adds various shortcuts to the game to give a similar experience to floor select from EO5, or B19F floor
+    shortcut. The shortcuts need to be activated from the deepest end, similar to B19F shortcut.
+
+    See https://github.com/TheMasterZelda/Etrian_Odyssey_1_Archipelago/blob/master/docs/labyrinth_shortcuts.md for a list of shortcuts added.
+
+    Note: This doesn't affect logic.
+    """
+    display_name = "Add Extra Shortcuts"
+
+class BidirectionalExtraShortcuts(DefaultOnToggle):
+    """
+    When enabled, makes extra shortcuts bidirectional (so they can be taken as a way out instead of only a way in).
+    Doesn't do anything if enabled without enabling Extra Shortcuts.
+
+    Note: This doesn't affect logic.
+    """
+    display_name = "Bidirectional Extra Shortcuts"
+
+class RemoveMissionsBacktracking(Toggle):
+    """
+    When enabled, unlock missions immediately after finishing the previous one, removing the need to go into the labyrinth,
+    reach the unlock requirement and leaving the labyrinth to start the mission.
+
+    Currently, this affects:
+    - Mission 2 (skip descending to floor 3 before accepting)
+    - Mission 3 (skip descending to floor 7 before accepting)
+    - Mission 4 (skip descending to floor 9 before accepting)
+    """
+    display_name = "Remove Missions Backtracking"
+
 class MinimizeQuestMaterialGrind(DefaultOnToggle):
     """
     When enabled, reduce the item requirement for completing the following quests to 1 per material:
@@ -547,6 +586,9 @@ class EtrianOdysseyOptions(PerGameCommonOptions):
     quest_completion_reward_hint: QuestCompletionRewardHint
     shop_unlock_sanity: ShopUnlockSanity
     shuffle_radha_note: ShuffleRadhaNote
+    add_extra_shortcuts: AddExtraShortcuts
+    bidirectional_extra_shortcuts: BidirectionalExtraShortcuts
+    remove_missions_backtracking: RemoveMissionsBacktracking
     minimize_quest_material_grind: MinimizeQuestMaterialGrind
     shop_unlock_material_cost_divider: ShopUnlockMaterialCostDivider
     material_sell_value_multiplier: MaterialSellValueMultiplier

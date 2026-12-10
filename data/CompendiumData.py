@@ -75,7 +75,7 @@ COMPENDIUM_TABLE: list[CompendiumData] = [
     CompendiumData(EO1MaterialID.BIRD_LIMB, "Bird Limb", 3049, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.THIN_SHELL, "Thin Shell", 3050, CompendiumSource.BOTH),
     CompendiumData(EO1MaterialID.TOXIC_BARB, "Toxic Barb", 3051, CompendiumSource.BOTH),
-    CompendiumData(EO1MaterialID.SHARP_HORN, "Sharp Horn", 3052, CompendiumSource.MONSTER),
+    CompendiumData(EO1MaterialID.SHARP_HORN, "Sharp Horn", 3052, CompendiumSource.MONSTER, required_stratum=4), # Because Cernunos doesn't respawn until floor 16.
     CompendiumData(EO1MaterialID.TOUGH_WING, "Tough Wing", 3053, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.TOUGH_FANG, "Tough Fang", 3054, CompendiumSource.MONSTER, conditional_drop=True, required_stratum=6),
     CompendiumData(EO1MaterialID.GREAT_TUSK, "Great Tusk", 3055, CompendiumSource.MONSTER),
@@ -102,7 +102,7 @@ COMPENDIUM_TABLE: list[CompendiumData] = [
     CompendiumData(EO1MaterialID.CORUNDUM, "Corundum", 3076, CompendiumSource.GATHERING),
     CompendiumData(EO1MaterialID.RED_BLADE, "Red Blade", 3077, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.DEATH_CLAW, "Death Claw", 3078, CompendiumSource.MONSTER),
-    CompendiumData(EO1MaterialID.HUGE_FIN, "Huge Fin", 3079, CompendiumSource.MONSTER),
+    CompendiumData(EO1MaterialID.HUGE_FIN, "Huge Fin", 3079, CompendiumSource.MONSTER, required_stratum=5), # Because Cotrangl doesn't respawn until floor 21.
     CompendiumData(EO1MaterialID.N100_SHELL, "100 Shell", 3080, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.GATOR_SKIN, "Gator Skin", 3081, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.HEATED_FUR, "Heated Fur", 3082, CompendiumSource.MONSTER),
@@ -130,7 +130,7 @@ COMPENDIUM_TABLE: list[CompendiumData] = [
     CompendiumData(EO1MaterialID.RED_STRING, "Red String", 3104, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.RED_THREAD, "Red Thread", 3105, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.OLEANDER, "Oleander", 3106, CompendiumSource.BOTH),
-    CompendiumData(EO1MaterialID.STEEL_CLAW, "Steel Claw", 3107, CompendiumSource.MONSTER),
+    CompendiumData(EO1MaterialID.STEEL_CLAW, "Steel Claw", 3107, CompendiumSource.MONSTER), # Note: Iwaopeln doesn't respawn until floor 23, but is already excluded as a location for stratum 4 goal.
     CompendiumData(EO1MaterialID.STEEL_CHIP, "Steel Chip", 3108, CompendiumSource.BOTH),
     CompendiumData(EO1MaterialID.CULLINAN, "Cullinan", 3109, CompendiumSource.GATHERING),
     CompendiumData(EO1MaterialID.CORDYCEPS, "Cordyceps", 3110, CompendiumSource.GATHERING),
@@ -169,9 +169,9 @@ COMPENDIUM_TABLE: list[CompendiumData] = [
     CompendiumData(EO1MaterialID.DRYWALL, "Drywall", 3143, CompendiumSource.GATHERING),
     CompendiumData(EO1MaterialID.CRYSTWALL, "Crystwall", 3144, CompendiumSource.GATHERING),
     CompendiumData(EO1MaterialID.AZURE_ORE, "Azure Ore", 3145, CompendiumSource.MONSTER),
-    CompendiumData(EO1MaterialID.EVIL_SHELL, "Evil Shell", 3146, CompendiumSource.MONSTER),
+    CompendiumData(EO1MaterialID.EVIL_SHELL, "Evil Shell", 3146, CompendiumSource.MONSTER, required_stratum=5), # Because Ogre doesn't respawn until floor 23.
     CompendiumData(EO1MaterialID.EVIL_SCALE, "Evil Scale", 3147, CompendiumSource.MONSTER, conditional_drop=True, required_stratum=6),
-    CompendiumData(EO1MaterialID.EVIL_PLUME, "Evil Plume", 3148, CompendiumSource.MONSTER),
+    CompendiumData(EO1MaterialID.EVIL_PLUME, "Evil Plume", 3148, CompendiumSource.MONSTER, required_stratum=5), # Because Ogre doesn't respawn until floor 23.
     CompendiumData(EO1MaterialID.EVIL_CREST, "Evil Crest", 3149, CompendiumSource.MONSTER, conditional_drop=True, required_stratum=6),
     CompendiumData(EO1MaterialID.N1000_SHELL, "1000 Shell", 3150, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.OLD_SHELL, "Old Shell", 3151, CompendiumSource.MONSTER, conditional_drop=True),
@@ -198,11 +198,11 @@ COMPENDIUM_TABLE: list[CompendiumData] = [
     CompendiumData(EO1MaterialID.FROST_BONE, "Frost Bone", 3172, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.DEMON_CORE, "Demon Core", 3173, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.EBON_PLUME, "Ebon Plume", 3174, CompendiumSource.MONSTER, conditional_drop=True),
-    CompendiumData(EO1MaterialID.ICE_SPINE, "Ice Spine", 3175, CompendiumSource.MONSTER, conditional_drop=True),
+    CompendiumData(EO1MaterialID.ICE_SPINE, "Ice Spine", 3175, CompendiumSource.MONSTER, conditional_drop=True, required_stratum=5), # Because Cotrangl doesn't respawn until floor 21.
     CompendiumData(EO1MaterialID.BARBEL, "Barbel", 3176, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.ROYAL_VINE, "Royal Vine", 3177, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.HARVESTER, "Harvester", 3178, CompendiumSource.MONSTER, conditional_drop=True, required_stratum=5),
-    CompendiumData(EO1MaterialID.ROYAL_MANE, "Royal Mane", 3179, CompendiumSource.MONSTER),
+    CompendiumData(EO1MaterialID.ROYAL_MANE, "Royal Mane", 3179, CompendiumSource.MONSTER, required_stratum=4), # Because Cernunos doesn't respawn until floor 16.
     CompendiumData(EO1MaterialID.ANTS_JAW, "Ant's Jaw", 3180, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.ICE_SCALE, "Ice Scale", 3181, CompendiumSource.MONSTER),
     CompendiumData(EO1MaterialID.WINE_WHIP, "Wine Whip", 3182, CompendiumSource.MONSTER, conditional_drop=True, required_stratum=5),

@@ -19,7 +19,7 @@ from .Constant import *
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
 
-EXPECTED_ROM_NAME = "EO1AP V1"
+EXPECTED_ROM_NAME = "EO1AP V2"
 
 BIZHAWK_ARM9_DOMAIN = "ARM9 System Bus"
 

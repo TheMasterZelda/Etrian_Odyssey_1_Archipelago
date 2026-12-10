@@ -70,11 +70,23 @@ def __patch_quest_hint(location: Location, player: int, player_names: dict[int, 
     item_player_name = player_names[item_player_id]
     item_name = location.item.name
 
+    item_classification: str = "unknown"
+
+    if location.item.classification & ItemClassification.progression:
+        item_classification = "prog"
+    elif location.item.classification & ItemClassification.useful:
+        item_classification = "useful"
+    elif location.item.classification & ItemClassification.trap:
+        item_classification = "trap"
+    elif location.item.classification & ItemClassification.filler:
+        item_classification = "filler"
+
     return {
         "quest_id": quest_id,
         "item_player_id": item_player_id,
         "item_player_name": item_player_name,
         "item_name": item_name,
+        "item_classification": item_classification
     }
 
 def __patch_individual_location(location: Location, player: int, player_names: dict[int, str], hint_quest_rewards: bool, output_data):
@@ -91,6 +103,23 @@ def __patch_individual_location(location: Location, player: int, player_names: d
             return
         output_data["QuestHints"].append(__patch_quest_hint(location, player, player_names))
 
+def __get_goal_string(goal: EO1Goal) -> str:
+    if goal == EO1Goal.defeat_fenrir:
+        return "Fenrir"
+    elif goal == EO1Goal.defeat_cernunos:
+        return "Cernunos"
+    elif goal == EO1Goal.defeat_cotrangl:
+        return "Cotrangl"
+    elif goal == EO1Goal.annihilate_the_forest_folk:
+        return "Iwaopeln"
+    elif goal == EO1Goal.defeat_etreant:
+        return "Etreant"
+    elif goal == EO1Goal.defeat_primevil:
+        return "Primevil"
+    elif goal == EO1Goal.fully_complete_codex_and_compendium:
+        return "Crown"
+    else:
+        raise Exception(f"Goal {goal} not implemented")
 
 def generate_output(world: EtrianOdysseyWorld):
     multiworld = world.multiworld
@@ -115,6 +144,10 @@ def generate_output(world: EtrianOdysseyWorld):
     output_data["ShopUnlockMaterialCostDivider"] = int(world.options.shop_unlock_material_cost_divider.value)
     output_data["MaterialSellValueMultiplier"] = int(world.options.material_sell_value_multiplier.value)
     output_data["RadhaNoteIsShuffed"] = bool(world.options.shuffle_radha_note)
+    output_data["GoalString"] = __get_goal_string(EO1Goal(world.options.goal.value))
+    output_data["ShortcutsEnabled"] = bool(world.options.add_extra_shortcuts)
+    output_data["BidirectionalShortcutsEnabled"] = bool(world.options.bidirectional_extra_shortcuts)
+    output_data["RemoveMissionsBacktracking"] = bool(world.options.remove_missions_backtracking)
 
     output_data["InitialValues"]["experience_modifier"] = int(world.options.experience_modifier)
 

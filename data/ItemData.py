@@ -63,24 +63,25 @@ class EO1Money:
     amount: int
     classification: ItemClassification
     weight: int
+    minimum_stratum_filter: int
 
-EN200 = EO1Money(900, "200en", 200, ItemClassification.filler, weight=10)
-EN400 = EO1Money(901, "400en", 400, ItemClassification.filler, weight=10)
-EN500 = EO1Money(902, "500en", 500, ItemClassification.filler | ItemClassification.useful, weight=20)
-EN700 = EO1Money(903, "700en", 700, ItemClassification.filler | ItemClassification.useful, weight=20)
-EN800 = EO1Money(904, "800en", 800, ItemClassification.filler | ItemClassification.useful, weight=20)
-EN900 = EO1Money(905, "900en", 900, ItemClassification.filler | ItemClassification.useful, weight=20)
-EN1000 = EO1Money(906, "1000en", 1000, ItemClassification.filler | ItemClassification.useful, weight=20)
-EN1400 = EO1Money(907, "1400en", 1400, ItemClassification.filler | ItemClassification.useful, weight=15)
-EN1500 = EO1Money(908, "1500en", 1500, ItemClassification.filler | ItemClassification.useful, weight=15)
-EN1800 = EO1Money(909, "1800en", 1800, ItemClassification.filler | ItemClassification.useful, weight=15)
-EN2000 = EO1Money(910, "2000en", 2000, ItemClassification.filler | ItemClassification.useful, weight=15)
-EN3000 = EO1Money(911, "3000en", 3000, ItemClassification.filler | ItemClassification.useful, weight=10)
-EN3500 = EO1Money(912, "3500en", 3500, ItemClassification.filler | ItemClassification.useful, weight=10)
-EN5000 = EO1Money(913, "5000en", 5000, ItemClassification.filler | ItemClassification.useful, weight=5)
-EN7000 = EO1Money(914, "7000en", 7000, ItemClassification.filler | ItemClassification.useful, weight=3)
-EN8500 = EO1Money(915, "8500en", 8500, ItemClassification.filler | ItemClassification.useful, weight=2)
-EN10000 = EO1Money(916, "10000en", 10000, ItemClassification.filler | ItemClassification.useful, weight=1)
+EN200 = EO1Money(900, "200en", 200, ItemClassification.filler, weight=10, minimum_stratum_filter=1)
+EN400 = EO1Money(901, "400en", 400, ItemClassification.filler, weight=10, minimum_stratum_filter=1)
+EN500 = EO1Money(902, "500en", 500, ItemClassification.filler, weight=20, minimum_stratum_filter=1)
+EN700 = EO1Money(903, "700en", 700, ItemClassification.filler, weight=20, minimum_stratum_filter=3)
+EN800 = EO1Money(904, "800en", 800, ItemClassification.filler, weight=20, minimum_stratum_filter=3)
+EN900 = EO1Money(905, "900en", 900, ItemClassification.filler, weight=20, minimum_stratum_filter=2)
+EN1000 = EO1Money(906, "1000en", 1000, ItemClassification.filler, weight=20, minimum_stratum_filter=2)
+EN1400 = EO1Money(907, "1400en", 1400, ItemClassification.filler, weight=15, minimum_stratum_filter=2)
+EN1500 = EO1Money(908, "1500en", 1500, ItemClassification.filler, weight=15, minimum_stratum_filter=2)
+EN1800 = EO1Money(909, "1800en", 1800, ItemClassification.filler, weight=15, minimum_stratum_filter=4)
+EN2000 = EO1Money(910, "2000en", 2000, ItemClassification.filler, weight=15, minimum_stratum_filter=2)
+EN3000 = EO1Money(911, "3000en", 3000, ItemClassification.filler, weight=10, minimum_stratum_filter=5)
+EN3500 = EO1Money(912, "3500en", 3500, ItemClassification.filler, weight=10, minimum_stratum_filter=5)
+EN5000 = EO1Money(913, "5000en", 5000, ItemClassification.filler, weight=5, minimum_stratum_filter=6)
+EN7000 = EO1Money(914, "7000en", 7000, ItemClassification.filler, weight=3, minimum_stratum_filter=6)
+EN8500 = EO1Money(915, "8500en", 8500, ItemClassification.filler, weight=2, minimum_stratum_filter=6)
+EN10000 = EO1Money(916, "10000en", 10000, ItemClassification.filler, weight=1, minimum_stratum_filter=6)
 
 ALL_MONEY_ITEMS: list[EO1Money] = [
     EN200,

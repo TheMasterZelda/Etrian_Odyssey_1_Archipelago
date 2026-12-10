@@ -57,6 +57,12 @@ class CompendiumProcessor:
             if not context.logic_manager.can_fill_codex_entry(enemy_id, context):
                 continue
             enemy_data = ENEMY_BY_ID[enemy_id]
+
+            # If the enemy has a respawn condition, and it isn't met, skip.
+            if enemy_data.has_respawn_condition:
+                if not context.logic_manager.can_reach_floor(enemy_data.respawn_floor, context):
+                    continue
+
             has_conditional_drop = enemy_data.item_drop_3 != 0
             if has_conditional_drop:
                 has_conditional_drop = enemy_data.drop_condition != DropCondition.NONE # Handles "Rare drop" conditionals.

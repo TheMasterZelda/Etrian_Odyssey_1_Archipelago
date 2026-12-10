@@ -43,11 +43,15 @@ class EnemyData:
     item_drop_3: Optional[int]
     drop_condition: Optional[DropCondition]
     item_3_drop_chance: int
+    # TODO handle respawn better (but need major refactorings)
+    has_respawn_condition: bool
+    respawn_floor: int
 
     def __init__(self, enemy_id, name, level, type, codex_id,
                  hp, str, vit, tec, cut_resistance, bash_resistance,
                  stab_resistance, fire_resistance, ice_resistance, volt_resistance,
-                 item_drop_1, item_drop_2, item_drop_3, drop_condition, item_3_drop_chance):
+                 item_drop_1, item_drop_2, item_drop_3, drop_condition, item_3_drop_chance,
+                 has_respawn_condition: bool = False, respawn_floor: int = 0):
         self.enemy_id = enemy_id
         self.name = name
         self.level = level
@@ -68,6 +72,8 @@ class EnemyData:
         self.item_drop_3 = item_drop_3
         self.drop_condition = drop_condition
         self.item_3_drop_chance = item_3_drop_chance
+        self.has_respawn_condition = has_respawn_condition
+        self.respawn_floor = respawn_floor
 
 class EO1Enemies:
     WOLF = 0x01
@@ -279,8 +285,8 @@ ALL_ENEMIES: list[EnemyData] = [
     EnemyData(EO1Enemies.DRUID, "Druid", 44, EnemyType.REGULAR, 0x2E, 351, 132, 100, 72, 100, 150, 50, 150, 50, 50, 0x1004, 0x1005, 0x0, DropCondition.NONE, 0),
     EnemyData(EO1Enemies.PIXIE, "Pixie", 43, EnemyType.REGULAR, 0x2B, 333, 126, 96, 71, 100, 100, 100, 0, 0, 0, 0x1006, 0x1007, 0x0, DropCondition.NONE, 0),
     EnemyData(EO1Enemies.FAERIE, "Faerie", 44, EnemyType.REGULAR, 0x2F, 351, 132, 100, 72, 100, 100, 100, 0, 0, 0, 0x1006, 0x1007, 0x0, DropCondition.NONE, 0),
-    EnemyData(EO1Enemies.OGRE, "Ogre", 46, EnemyType.FOE, 0x6A, 5000, 252, 110, 40, 50, 50, 50, 125, 125, 125, 0x103E, 0x0, 0x103F, DropCondition.KILL_2_TURNS, 100),
-    EnemyData(EO1Enemies.HUNTER, "Hunter", 46, EnemyType.FOE, 0x6B, 4600, 239, 104, 65, 100, 100, 100, 50, 50, 50, 0x1040, 0x0, 0x1041, DropCondition.KILL_2_TURNS, 100),
+    EnemyData(EO1Enemies.OGRE, "Ogre", 46, EnemyType.FOE, 0x6A, 5000, 252, 110, 40, 50, 50, 50, 125, 125, 125, 0x103E, 0x0, 0x103F, DropCondition.KILL_2_TURNS, 100, has_respawn_condition=True, respawn_floor=23),
+    EnemyData(EO1Enemies.HUNTER, "Hunter", 46, EnemyType.FOE, 0x6B, 4600, 239, 104, 65, 100, 100, 100, 50, 50, 50, 0x1040, 0x0, 0x1041, DropCondition.KILL_2_TURNS, 100, has_respawn_condition=True, respawn_floor=23),
     EnemyData(EO1Enemies.STALKER, "Stalker", 18, EnemyType.FOE, 0x66, 600, 72, 38, 24, 50, 100, 50, 125, 100, 100, 0xFBC, 0x0, 0x105F, DropCondition.KILL_1_TURNS, 100),
     EnemyData(EO1Enemies.MANTIS, "Mantis", 39, EnemyType.REGULAR, 0x29, 400, 167, 88, 31, 50, 100, 50, 150, 100, 100, 0xFFC, 0xFFE, 0xFFD, DropCondition.KILL_1_TURNS, 40),
     EnemyData(EO1Enemies.MOA, "Moa", 25, EnemyType.FOE, 0x55, 900, 90, 52, 31, 100, 100, 100, 100, 100, 100, 0xFD3, 0x0, 0x0, DropCondition.NONE, 0),
@@ -289,10 +295,10 @@ ALL_ENEMIES: list[EnemyData] = [
     EnemyData(EO1Enemies.HEXROOT, "Hexroot", 43, EnemyType.REGULAR, 0x2C, 369, 140, 96, 47, 100, 100, 100, 150, 50, 50, 0x1000, 0x1001, 0x0, DropCondition.NONE, 0),
     EnemyData(EO1Enemies.EVILROOT, "Evilroot", 67, EnemyType.REGULAR, 0x46, 811, 255, 132, 66, 100, 100, 100, 150, 50, 50, 0x1045, 0x0, 0x0, DropCondition.NONE, 0),
     EnemyData(EO1Enemies.WYVERN, "Wyvern", 40, EnemyType.BOSS, 0x7A, 8000, 260, 107, 88, 75, 75, 75, 50, 75, 0, 0xFD7, 0x0, 0xFD8, DropCondition.KILL_3_TURNS, 100),
-    EnemyData(EO1Enemies.CERNUNOS, "Cernunos", 28, EnemyType.BOSS, 0x72, 2750, 170, 69, 68, 100, 100, 100, 50, 100, 150, 0xFD6, 0x0, 0x1060, DropCondition.NONE, 10),
+    EnemyData(EO1Enemies.CERNUNOS, "Cernunos", 28, EnemyType.BOSS, 0x72, 2750, 170, 69, 68, 100, 100, 100, 50, 100, 150, 0xFD6, 0x0, 0x1060, DropCondition.NONE, 10, has_respawn_condition=True, respawn_floor=16),
     EnemyData(EO1Enemies.ROYALANT, "Royalant", 32, EnemyType.BOSS, 0x73, 5500, 204, 80, 74, 100, 100, 100, 100, 100, 100, 0xFF1, 0x0, 0x1061, DropCondition.NONE, 10),
-    EnemyData(EO1Enemies.COTRANGL, "Cotrangl", 38, EnemyType.BOSS, 0x74, 7000, 250, 104, 86, 100, 100, 100, 125, 0, 75, 0xFF2, 0x0, 0x105C, DropCondition.NOT_FIRE, 30),
-    EnemyData(EO1Enemies.IWAOPELN, "Iwaopeln", 46, EnemyType.BOSS, 0x75, 9000, 330, 125, 100, 100, 100, 100, 50, 125, 50, 0x1012, 0x0, 0x1048, DropCondition.NONE, 10),
+    EnemyData(EO1Enemies.COTRANGL, "Cotrangl", 38, EnemyType.BOSS, 0x74, 7000, 250, 104, 86, 100, 100, 100, 125, 0, 75, 0xFF2, 0x0, 0x105C, DropCondition.NOT_FIRE, 30, has_respawn_condition=True, respawn_floor=21),
+    EnemyData(EO1Enemies.IWAOPELN, "Iwaopeln", 46, EnemyType.BOSS, 0x75, 9000, 330, 125, 100, 100, 100, 100, 50, 125, 50, 0x1012, 0x0, 0x1048, DropCondition.NONE, 10, has_respawn_condition=True, respawn_floor=23),
     EnemyData(EO1Enemies.ETREANT, "Etreant", 56, EnemyType.BOSS, 0x78, 18000, 470, 160, 130, 90, 90, 90, 100, 100, 100, 0x102C, 0x0, 0x0, DropCondition.NONE, 0),
     EnemyData(EO1Enemies.WYRM, "Wyrm", 70, EnemyType.BOSS, 0x7D, 35000, 530, 164, 140, 75, 75, 75, 0, 150, 75, 0x1056, 0x0, 0x1055, DropCondition.NONE, 5),
     EnemyData(EO1Enemies.DRAKE, "Drake", 70, EnemyType.BOSS, 0x7E, 35000, 540, 164, 136, 75, 75, 75, 150, 0, 75, 0x1059, 0x0, 0x1062, DropCondition.NONE, 5),

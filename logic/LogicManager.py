@@ -31,6 +31,7 @@ class LogicManager(ILogicManager):
     shop_unlock_processor: ShopUnlockProcessor
     sustain_processor: SustainProcessor
     quest_processor: QuestProcessor
+    region_cache: set[str] | None
 
     def __init__(self, options: EtrianOdysseyOptions, data_source: EtrianOdysseyDataSource):
         max_stratum = get_max_stratum_for_goal(EO1Goal(options.goal.value))
@@ -45,6 +46,7 @@ class LogicManager(ILogicManager):
         self.compendium_processor = CompendiumProcessor(max_stratum, self.conditional_drop_processor)
         self.shop_unlock_processor = ShopUnlockProcessor()
         self.sustain_processor = SustainProcessor()
+        self.region_cache = None
 
     # todo move the processor creation to a dedicated file.
     @staticmethod
@@ -314,3 +316,18 @@ class LogicManager(ILogicManager):
         self.__update_sustain_score(context)
         sustain_score = context.cache_data.sustain_score.value
         return sustain_score >= region_sustain_score
+
+    def can_reach_floor(self, floor_number: int, context: ExecutionContext) -> bool:
+        if self.region_cache is None:
+            self.region_cache = set(context.state.get_regions())
+
+        if floor_number > context.logic_data.current_floor_limit:
+            return False
+        all_floor_regions = ALL_REGIONS_BY_FLOOR[floor_number]
+        for region in all_floor_regions:
+            # TODO: This is to handle unaccessible regions from the goal. This could have a better implementation.
+            if region not in self.region_cache:
+                continue
+            if context.state.can_reach_region(region):
+                return True
+        return False

@@ -67,3 +67,7 @@ class ILogicManager(ABC):
     @abstractmethod
     def can_complete_quest(self, quest_id: int, context: ExecutionContext) -> bool:
         pass
+
+    @abstractmethod
+    def can_reach_floor(self, floor_number: int, context: ExecutionContext) -> bool:
+        pass

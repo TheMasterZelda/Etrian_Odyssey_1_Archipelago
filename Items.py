@@ -86,15 +86,17 @@ def get_random_filler_consumable(world: EtrianOdysseyWorld) -> str:
     return result[0]
 
 def get_random_filler_money(world: EtrianOdysseyWorld) -> str:
-    all_money_name = [money_data.name for money_data in ALL_MONEY_ITEMS]
-    all_money_weight = [money_data.weight for money_data in ALL_MONEY_ITEMS]
+    max_stratum = get_max_stratum_for_goal(EO1Goal(world.options.goal.value))
+    all_money_items = [item for item in ALL_MONEY_ITEMS if item.minimum_stratum_filter <= max_stratum]
+    all_money_name = [money_data.name for money_data in all_money_items]
+    all_money_weight = [money_data.weight for money_data in all_money_items]
     result = world.random.choices(all_money_name, weights=all_money_weight, k=1)
     return result[0]
 
 def get_random_filler_item_name(world: EtrianOdysseyWorld) -> str:
     # todo handle equipments?
     item_roll_value = world.random.randint(0, 100)
-    if item_roll_value <= 20: # 20% of items are money.
+    if item_roll_value <= 30: # 30% of items are money.
         return get_random_filler_money(world)
     # Consumable it is.
     return get_random_filler_consumable(world)
